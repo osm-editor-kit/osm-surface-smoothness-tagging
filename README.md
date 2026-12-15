@@ -23,7 +23,7 @@ The photos show road surfaces, so the picker does not fit sport pitches, parking
 
 ```bash
 bun install
-bun run check        # builds the packages, then format, lint, types, tests and attw
+bun run check        # builds the packages, then types, lint and format with fixes, tests and attw
 bun run dev:demo
 ```
 

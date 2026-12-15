@@ -18,10 +18,10 @@ jobs:
       - name: Install
         run: bun install --frozen-lockfile
 
-      # `check` builds the packages first (types come from dist/), then runs format, lint,
-      # types, tests and attw.
+      # `check-ci` builds the packages first (types come from dist/), then checks types, lint,
+      # format, tests and attw.
       - name: Check
-        run: bun run check
+        run: bun run check-ci
 
       - name: Build demo
         run: bun run --cwd apps/demo build
