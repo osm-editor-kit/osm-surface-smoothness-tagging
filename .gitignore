@@ -16,3 +16,4 @@ mobile/
 .claude/
 
 **/.package.json.dev-backup
+*.tsbuildinfo

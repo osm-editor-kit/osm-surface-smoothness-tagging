@@ -52,16 +52,11 @@
     "build:types": "tsc -p tsconfig.build.json",
     "check-exports": "attw --pack . --ignore-rules cjs-resolves-to-esm no-resolution --profile node16",
     "dev": "bun run scripts/dev.ts",
-    "format": "oxfmt --config ../../oxfmt.config.mjs --write .",
-    "format-check": "oxfmt --config ../../oxfmt.config.mjs --check .",
-    "lint": "oxlint --fix --fix-dangerously --deny-warnings -c ../../oxlint.config.mjs .",
-    "lint-check": "oxlint --deny-warnings -c ../../oxlint.config.mjs .",
     "postpack": "bun ../../scripts/package-exports-restore.ts",
     "prepack": "bun ../../scripts/package-exports-for-publish.ts",
     "prepublishOnly": "bun run build",
     "sync:id-worktree": "bun run scripts/sync-to-id-worktree.ts",
-    "test-run": "vitest run",
-    "type-check": "tsc --noEmit"
+    "type-check": "bun check --no-script"
   },
   "dependencies": {
     "@osm-editor-kit/surface-smoothness-data": "workspace:*"

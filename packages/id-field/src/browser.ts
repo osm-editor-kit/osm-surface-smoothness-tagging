@@ -3,7 +3,6 @@
 import { createSurfaceSmoothnessField } from './createSurfaceSmoothnessField.impl.js'
 
 declare global {
-  // eslint-disable-next-line no-var
   var OsmSurfaceSmoothnessField: {
     createSurfaceSmoothnessField: typeof createSurfaceSmoothnessField
   }

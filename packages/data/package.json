@@ -46,13 +46,8 @@
     "build:ts": "tsc -p tsconfig.build.json",
     "check-exports": "attw --pack . --ignore-rules cjs-resolves-to-esm no-resolution --profile node16",
     "extract": "bun run --cwd ../.. extract",
-    "format": "oxfmt --config ../../oxfmt.config.mjs --write .",
-    "format-check": "oxfmt --config ../../oxfmt.config.mjs --check .",
-    "lint": "oxlint --fix --fix-dangerously --deny-warnings -c ../../oxlint.config.mjs .",
-    "lint-check": "oxlint --deny-warnings -c ../../oxlint.config.mjs .",
     "prepublishOnly": "bun run build",
-    "test-run": "vitest run",
-    "type-check": "tsc --noEmit"
+    "type-check": "bun check --no-script"
   },
   "engines": {
     "node": ">=18"

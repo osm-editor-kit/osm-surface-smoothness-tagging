@@ -17,14 +17,14 @@
     "dev:demo": "bun run --cwd apps/demo dev",
     "dev:id-field": "bun run --cwd packages/id-field dev",
     "extract": "bun run scripts/extract-from-streetcomplete.ts",
-    "format": "bun run --filter '*' format",
-    "format-check": "bun run --filter '*' format-check",
-    "lint": "bun run --filter '*' lint",
-    "lint-check": "bun run --filter '*' lint-check",
+    "format": "bun fmt .",
+    "format-check": "bun fmt --check .",
+    "lint": "bun lint --no-script --fix --fix-dangerously --deny-warnings .",
+    "lint-check": "bun lint --no-script --deny-warnings .",
     "prepare": "husky",
-    "release": "bun run scripts/release.ts",
+    "release": "PATH=$(printf %s \"$PATH\" | tr : \"\\n\" | grep -v /bun-node- | tr \"\\n\" :) bun scripts/release.ts",
     "sync:id-worktree": "bun run --cwd packages/id-field sync:id-worktree",
-    "test-run": "bun run --filter '*' test-run",
+    "test-run": "bun test --isolate",
     "type-check": "bun run --filter '*' type-check",
     "version-packages": "changeset version"
   },
@@ -32,15 +32,12 @@
     "@arethetypeswrong/cli": "^0.18.5",
     "@changesets/cli": "^3.0.3",
     "@osm-editor-kit/surface-smoothness-data": "workspace:*",
-    "@types/bun": "latest",
+    "@types/bun": "1.5.0",
+    "bun-types": "1.5.0",
     "husky": "^9.1.7",
-    "oxfmt": "0.80.0",
-    "oxlint": "1.95.0",
-    "typescript": "^5.9.3",
-    "vitest": "^4.0.16"
+    "typescript": "^5.9.3"
   },
   "engines": {
-    "node": ">=22.21.1"
-  },
-  "packageManager": "bun@1.4.4"
+    "bun": ">=1.5.0"
+  }
 }
