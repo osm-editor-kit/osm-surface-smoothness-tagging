@@ -6,9 +6,9 @@ import {
   photoCredit,
   resolveKeys,
   smoothnessChangePatch,
+  type SmoothnessChoice,
   smoothnessChoices,
   surfaceChangePatch,
-  type SmoothnessChoice,
 } from './logic.js'
 import type {
   FieldTags,

@@ -107,26 +107,38 @@ const titleArms = enumArms(whenBlock(itemSrc, /Smoothness\.title\b[^{]*when \(th
 const getImageArms = surfaceArms(whenBlock(itemSrc, /getImage\([^)]*\)[^{]*when \(surface\) \{/))
 const imageGroups = new Map<string, Map<string, string>>()
 for (const fn of new Set(getImageArms.map((a) => a.rhs))) {
-  imageGroups.set(fn, enumArms(whenBlock(itemSrc, new RegExp(`Smoothness\\.${fn}\\b[^{]*when \\(this\\) \\{`))))
+  imageGroups.set(
+    fn,
+    enumArms(whenBlock(itemSrc, new RegExp(`Smoothness\\.${fn}\\b[^{]*when \\(this\\) \\{`))),
+  )
 }
 
 // Surface -> description-group fn (+ fallback), and each fn -> { smoothness: stringKey }
-const getDescArms = surfaceArms(whenBlock(itemSrc, /getDescription\([^)]*\)[^{]*when \(surface\) \{/))
+const getDescArms = surfaceArms(
+  whenBlock(itemSrc, /getDescription\([^)]*\)[^{]*when \(surface\) \{/),
+)
 const descGroups = new Map<string, Map<string, string>>()
 for (const fn of new Set(getDescArms.map((a) => a.rhs))) {
-  descGroups.set(fn, enumArms(whenBlock(itemSrc, new RegExp(`Smoothness\\.${fn}\\b[^{]*when \\(this\\) \\{`))))
+  descGroups.set(
+    fn,
+    enumArms(whenBlock(itemSrc, new RegExp(`Smoothness\\.${fn}\\b[^{]*when \\(this\\) \\{`))),
+  )
 }
 const descFallback = enumArms(whenBlock(itemSrc, /descriptionFallback\b[^{]*when \(this\) \{/))
 
 // Surface enum (osmValue may be null for UNSUPPORTED)
 const surfaceEnumBody = surfaceSrc.slice(0, surfaceSrc.indexOf('companion object'))
-const surfaceEnum = [...surfaceEnumBody.matchAll(/^\s*([A-Z][A-Z_]*)\((?:"([^"]*)"|null)\)/gm)].map((m) => ({
-  name: m[1],
-  osmValue: m[2] ?? null,
-}))
+const surfaceEnum = [...surfaceEnumBody.matchAll(/^\s*([A-Z][A-Z_]*)\((?:"([^"]*)"|null)\)/gm)].map(
+  (m) => ({
+    name: m[1],
+    osmValue: m[2] ?? null,
+  }),
+)
 
 // Surface title + icon
-const surfaceTitleArms = enumArms(whenBlock(surfaceItemSrc, /Surface\.title\b[^{]*when \(this\) \{/))
+const surfaceTitleArms = enumArms(
+  whenBlock(surfaceItemSrc, /Surface\.title\b[^{]*when \(this\) \{/),
+)
 const surfaceIconArms = enumArms(whenBlock(surfaceItemSrc, /Surface\.icon\b[^{]*when \(this\) \{/))
 
 // Aliases: "x" to ENUM
@@ -145,7 +157,9 @@ const surfacesForSmoothnessQuest = [...sfsBlock.matchAll(/"([^"]+)"/g)].map((m) 
 // strings.xml -> needed English text
 const strings = new Map<string, string>()
 for (const m of stringsSrc.matchAll(/<string name="([^"]+)">([\s\S]*?)<\/string>/g)) {
-  if (/^(quest_smoothness_(title|description)_|quest_surface_value_|unknown_surface_title)/.test(m[1])) {
+  if (
+    /^(quest_smoothness_(title|description)_|quest_surface_value_|unknown_surface_title)/.test(m[1])
+  ) {
     strings.set(
       m[1],
       m[2]
@@ -158,7 +172,7 @@ for (const m of stringsSrc.matchAll(/<string name="([^"]+)">([\s\S]*?)<\/string>
     )
   }
 }
-const text = (key: string | null): string | null => (key ? strings.get(key) ?? null : null)
+const text = (key: string | null): string | null => (key ? (strings.get(key) ?? null) : null)
 
 // authors.txt -> attribution lookup (filenames are truncated with "..." in SC)
 type AttrEntry = { value: string; prefix: boolean; license: string; source: string }
@@ -171,11 +185,16 @@ for (const raw of authorsSrc.split('\n')) {
   const firstSpace = line.search(/\s/)
   if (firstSpace <= 0) continue
   const name = line.slice(0, firstSpace)
-  const [license, source = ''] = line.slice(firstSpace).trim().split(/\s{2,}/).map((s) => s.trim())
+  const [license, source = ''] = line
+    .slice(firstSpace)
+    .trim()
+    .split(/\s{2,}/)
+    .map((s) => s.trim())
   if (!license) continue
   if (/^(files|drawable|License|=)/.test(name)) continue
   if (!/\.(jpg|jpeg|png)$/i.test(name) && !name.endsWith('...')) continue
-  if (name.endsWith('...')) attrEntries.push({ value: name.slice(0, -3), prefix: true, license, source })
+  if (name.endsWith('...'))
+    attrEntries.push({ value: name.slice(0, -3), prefix: true, license, source })
   else attrEntries.push({ value: name, prefix: false, license, source })
 }
 function attributionFor(file: string): { license: string; source: string } | null {

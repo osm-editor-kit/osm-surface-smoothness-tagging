@@ -4,7 +4,7 @@
  * - `exports` → `publishExports` (dist entrypoints)
  * - `workspace:*|^|~` ranges → real versions of the sibling packages (npm publish does not rewrite them)
  */
-import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 type Deps = Record<string, string>

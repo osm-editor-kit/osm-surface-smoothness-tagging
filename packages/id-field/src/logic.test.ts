@@ -4,8 +4,8 @@ import {
   isSmoothnessValidForSurface,
   orderedSurfaces,
   photoCredit,
-  smoothnessChoices,
   smoothnessChangePatch,
+  smoothnessChoices,
   smoothnessValuesForSurface,
   surfaceChangePatch,
 } from './logic.js'

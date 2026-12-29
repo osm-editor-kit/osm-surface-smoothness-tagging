@@ -48,9 +48,8 @@ for (const density of DENSITIES) {
   let n = 0
   for (const file of photoFiles) {
     // xhdpi master lives in the data package; other densities come from the SC clone.
-    const srcFile = density === 'xhdpi'
-      ? join(DATA, 'images', file)
-      : join(SC_RES, `drawable-${density}`, file)
+    const srcFile =
+      density === 'xhdpi' ? join(DATA, 'images', file) : join(SC_RES, `drawable-${density}`, file)
     if (!existsSync(srcFile)) {
       skipped.push(`streetcomplete/drawable-${density}/${file}`)
       continue
