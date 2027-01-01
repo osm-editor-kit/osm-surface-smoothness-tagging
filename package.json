@@ -29,7 +29,7 @@
     "version-packages": "changeset version"
   },
   "devDependencies": {
-    "@arethetypeswrong/cli": "^0.18.5",
+    "@arethetypeswrong/cli": "^0.18.6",
     "@changesets/cli": "^3.0.3",
     "@osm-editor-kit/surface-smoothness-data": "workspace:*",
     "@types/bun": "1.5.0",
